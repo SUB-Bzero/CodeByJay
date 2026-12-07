@@ -1,0 +1,23 @@
+export const site = {
+  brand: 'JayStack',
+  name: 'Jay',
+  handle: 'CodeByJay',
+  role: 'Full-stack developer & cloud engineer',
+  location: 'Pretoria, South Africa',
+  timezone: 'SAST · UTC+2',
+  email: 'hello@jaystack.dev',
+  github: 'https://github.com/SUB-Bzero',
+  githubHandle: 'SUB-Bzero',
+  availability: 'Open to freelance & contract work',
+  tagline:
+    'I build complete web products — the interface people see, the data behind it, and the pipeline that ships it.',
+  intro:
+    'Full-stack developer working across React, TypeScript, Firebase and AWS. I take products from an empty folder to a live, self-serve platform a business can actually run.',
+}
+
+export const nav = [
+  { label: 'Work', href: '#work' },
+  { label: 'About', href: '#about' },
+  { label: 'Stack', href: '#stack' },
+  { label: 'Contact', href: '#contact' },
+]

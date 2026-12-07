@@ -1,1 +1,82 @@
-# CodeByJay
+# JayStack — portfolio
+
+Personal portfolio for **Jay** (`CodeByJay`) — full-stack developer & cloud engineer, Pretoria, ZA.
+
+Dark, neon-accented, single-page site built with **React 19 + TypeScript + Vite + Tailwind CSS v4**.
+No UI library, no animation dependency, no icon package — everything is hand-built and the whole
+bundle is ~84 kB gzipped.
+
+---
+
+## Run it
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # typecheck + production build into dist/
+npm run preview  # serve the production build
+```
+
+## What's inside
+
+| Section | Purpose |
+|---|---|
+| Hero | Name, positioning, animated code panel with pointer parallax |
+| Marquee | Infinite stack ticker |
+| Work | Six real projects pulled from the GitHub account, filterable, expandable detail |
+| Capabilities | Four skill pillars |
+| About | Story + timeline |
+| Process | Four-step engagement model |
+| Stack | Grouped toolkit |
+| Contact | Mailto with pre-filled brief, copy-email button |
+
+## Editing content
+
+**You should only ever need to touch two files:**
+
+- **`src/data/site.ts`** — brand name, role, email, location, GitHub, availability line, nav links.
+- **`src/data/content.ts`** — projects, capabilities, stats, timeline, stack list.
+
+Anything you change there flows through the whole page. The project cards are fully data-driven;
+to add one, copy an object in the `projects` array.
+
+### Swapping the brand name
+
+The site ships as **JayStack**. To rename, change `brand` in `src/data/site.ts`, then update the
+`<title>`, meta description and OG tags in `index.html`, plus `public/favicon.svg`.
+
+## Design tokens
+
+Defined in `src/index.css` under `@theme`:
+
+- `ink-950 → ink-600` — background and surface ramp
+- `mint-300/400/500` — primary accent
+- `aqua-400/500` — secondary accent
+- `iris-300/400/500` — tertiary accent
+- Fonts: Space Grotesk (display), Inter (body), JetBrains Mono (code/labels) — self-hosted via `@fontsource-variable`
+
+## Accessibility & performance notes
+
+- Semantic landmarks, skip link, visible focus rings, `aria-expanded` on toggles
+- All motion respects `prefers-reduced-motion`
+- Pointer parallax is disabled on coarse pointers (touch)
+- Fonts are self-hosted and subset by `@fontsource` — no runtime Google Fonts request
+- Immutable asset caching configured in `vercel.json`
+
+## Deploy
+
+**Vercel** (recommended — config already committed):
+
+```bash
+npx vercel        # or import the repo at vercel.com/new
+```
+
+Any static host works too: the build output in `dist/` is plain HTML/CSS/JS.
+For Netlify or Firebase Hosting, point the publish directory at `dist`.
+
+## To do before you publish
+
+- [ ] Replace `email` in `src/data/site.ts` with a real address (currently `hello@jaystack.dev`)
+- [ ] Confirm the domain in `public/robots.txt`
+- [ ] Add real screenshots to each project card if you want visuals
+- [ ] Register the domain
