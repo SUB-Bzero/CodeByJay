@@ -40,6 +40,7 @@ SKILLS = [
     ("Backend & data", "Firebase (Auth, Firestore, Hosting), Firestore security rules, Node.js, Flask, PostgreSQL, REST APIs"),
     ("Cloud & DevOps", "AWS (EC2, ALB, RDS, ECR, S3, SSM, CloudWatch, SNS), Terraform, Docker, GitHub Actions, CI/CD"),
     ("Also", "Git, Netlify, GA4 / GTM analytics, WhatsApp Business integration"),
+    ("Spoken langs", "Portuguese (native), English (fluent)"),
 ]
 
 PROJECTS = [

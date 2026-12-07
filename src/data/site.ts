@@ -20,5 +20,6 @@ export const nav = [
   { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },
   { label: 'Stack', href: '#stack' },
+  { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ]

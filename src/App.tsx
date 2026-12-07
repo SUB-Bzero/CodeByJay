@@ -6,6 +6,7 @@ import Capabilities from './components/Capabilities'
 import About from './components/About'
 import Process from './components/Process'
 import Stack from './components/Stack'
+import Education from './components/Education'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
@@ -29,6 +30,7 @@ export default function App() {
         <About />
         <Process />
         <Stack />
+        <Education />
         <Contact />
       </main>
 
