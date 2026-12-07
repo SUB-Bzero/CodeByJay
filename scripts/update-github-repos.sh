@@ -57,8 +57,24 @@ call() { # method path json-payload
 
 # Pure-bash JSON string escaping. No Python, no Node, no jq needed — this runs
 # on Git Bash for Windows, macOS bash 3.2 and Linux alike.
+# Replace typographic punctuation with ASCII equivalents.
+#
+# Why: Git Bash on Windows re-encodes non-ASCII bytes to the console codepage,
+# so an em dash (E2 80 94) arrives at curl as the single byte 0x97. That byte
+# is not valid UTF-8 and GitHub answers "Problems parsing JSON". Escaping
+# cannot fix this - the bytes are corrupted before the string is built - so
+# the characters are normalised here instead.
+to_ascii() {
+  printf '%s' "$1" | sed \
+    -e 's/\xe2\x80\x94/-/g'   -e 's/\xe2\x80\x93/-/g' \
+    -e 's/\xe2\x80\x98/'"'"'/g'   -e 's/\xe2\x80\x99/'"'"'/g' \
+    -e 's/\xe2\x80\x9c/"/g'    -e 's/\xe2\x80\x9d/"/g' \
+    -e 's/\xe2\x80\xa6/.../g'  -e 's/\xc2\xb7/-/g'
+}
+
 json_escape() {
-  local s="$1"
+  local s
+  s=$(to_ascii "$1")
   s=${s//\\/\\\\}      # \ -> \\
   s=${s//\"/\\\"}         # " -> \"
   s=${s//$'\t'/\\t}       # tab
@@ -79,6 +95,10 @@ err_msg() {
   esac
 }
 
+OK_COUNT=0
+FAIL_COUNT=0
+FAILED_NAMES=""
+
 apply_repo() {
   local name="$1" desc="$2" homepage="$3" topics="$4"
 
@@ -91,8 +111,11 @@ apply_repo() {
   code=$(printf '%s' "$out" | tail -1)
   if [ "$code" = "200" ]; then
     echo "  ✓ description + homepage"
+    OK_COUNT=$((OK_COUNT + 1))
   else
     echo "  ✗ description failed (HTTP $code): $(err_msg "$out")"
+    FAIL_COUNT=$((FAIL_COUNT + 1))
+    FAILED_NAMES="$FAILED_NAMES $name"
     return 1
   fi
 
@@ -122,15 +145,15 @@ apply_repo() {
 repo_data() {
 cat <<'EOF'
 shoe-cleaning|Full-stack laundry & shoe-care platform: multi-step booking, live order tracking and a bulk admin dashboard. React 19 + TypeScript + Firebase.|https://leebrown-let-it-shine.web.app|react,typescript,firebase,firestore,tailwindcss,vite,booking-system,admin-dashboard,saas
-beauty-salon|Luxury salon & wellness site with a bespoke Firebase CMS — drag-and-drop gallery, promotions engine with auto-expiry, and WhatsApp booking. React + TypeScript.|https://berly-beauty.web.app|react,typescript,firebase,firestore,tailwindcss,cms,lead-generation,whatsapp
-alekyle|Multi-service business platform — shuttle, courier, event decor and mentorship — on one premium glassmorphism design system. Zero runtime dependencies.|https://keen-cocada-018d15.netlify.app/|html,tailwindcss,javascript,landing-page,netlify,glassmorphism,responsive
+beauty-salon|Luxury salon & wellness site with a bespoke Firebase CMS - drag-and-drop gallery, promotions engine with auto-expiry, and WhatsApp booking. React + TypeScript.|https://berly-beauty.web.app|react,typescript,firebase,firestore,tailwindcss,cms,lead-generation,whatsapp
+alekyle|Multi-service business platform - shuttle, courier, event decor and mentorship - on one premium glassmorphism design system. Zero runtime dependencies.|https://keen-cocada-018d15.netlify.app/|html,tailwindcss,javascript,landing-page,netlify,glassmorphism,responsive
 cloud-deploy-pipeline|Containerised Flask + PostgreSQL app shipped to AWS as code: Terraform modules, 4-stage GitHub Actions pipeline, health-checked deploys and automatic rollback.|https://github.com/SUB-Bzero/cloud-deploy-pipeline#readme|aws,terraform,docker,github-actions,ci-cd,devops,flask,postgresql,infrastructure-as-code,cloudwatch
-terlyBuz|Zero-dependency storefront for a natural supplements catalogue in Angola — vanilla JS, localStorage cart and WhatsApp checkout. No build step.|https://github.com/SUB-Bzero/terlyBuz#readme|javascript,vanilla-js,ecommerce,whatsapp,static-site,storefront
-Centro-Medico|Clinic management architecture — role-based Firestore security rules, composite index strategy and a React + TypeScript frontend.|https://github.com/SUB-Bzero/Centro-Medico#readme|react,typescript,firebase,firestore,security-rules,healthcare,architecture
-Ecommerce-App|Early Leebrown shoe-store e-commerce prototype — the precursor to the production laundry platform.|https://github.com/SUB-Bzero/Ecommerce-App#readme|ecommerce,prototype,archive
-clone-batch|Empty scratch repository — no code, kept only for history.|https://github.com/SUB-Bzero|scratch,archive
-e-commerce-app|Superseded by Ecommerce-App — this copy is empty. See github.com/SUB-Bzero/Ecommerce-App instead.|https://github.com/SUB-Bzero/Ecommerce-App|ecommerce,archive
-CodeByJay|My developer portfolio — dark neon single-page site built with React 19, TypeScript, Vite and Tailwind CSS v4.|https://github.com/SUB-Bzero/CodeByJay#readme|portfolio,react,typescript,tailwindcss,vite,personal-website,frontend
+terlyBuz|Zero-dependency storefront for a natural supplements catalogue in Angola - vanilla JS, localStorage cart and WhatsApp checkout. No build step.|https://github.com/SUB-Bzero/terlyBuz#readme|javascript,vanilla-js,ecommerce,whatsapp,static-site,storefront
+Centro-Medico|Clinic management architecture - role-based Firestore security rules, composite index strategy and a React + TypeScript frontend.|https://github.com/SUB-Bzero/Centro-Medico#readme|react,typescript,firebase,firestore,security-rules,healthcare,architecture
+Ecommerce-App|Early Leebrown shoe-store e-commerce prototype - the precursor to the production laundry platform.|https://github.com/SUB-Bzero/Ecommerce-App#readme|ecommerce,prototype,archive
+clone-batch|Empty scratch repository - no code, kept only for history.|https://github.com/SUB-Bzero|scratch,archive
+e-commerce-app|Superseded by Ecommerce-App - this copy is empty. See github.com/SUB-Bzero/Ecommerce-App instead.|https://github.com/SUB-Bzero/Ecommerce-App|ecommerce,archive
+CodeByJay|My developer portfolio - dark neon single-page site built with React 19, TypeScript, Vite and Tailwind CSS v4.|https://github.com/SUB-Bzero/CodeByJay#readme|portfolio,react,typescript,tailwindcss,vite,personal-website,frontend
 EOF
 }
 
@@ -141,7 +164,15 @@ repo_data | while IFS='|' read -r name desc homepage topics; do
 done
 
 echo
-echo "Done. Check https://github.com/SUB-Bzero?tab=repositories"
+if [ "$FAIL_COUNT" -eq 0 ]; then
+  echo "Done: $OK_COUNT/$((OK_COUNT + FAIL_COUNT)) repos updated successfully."
+  echo "Check https://github.com/SUB-Bzero?tab=repositories"
+else
+  echo "Done with errors: $OK_COUNT succeeded, $FAIL_COUNT failed."
+  echo "Failed:$FAILED_NAMES"
+  echo "Check https://github.com/SUB-Bzero?tab=repositories"
+  exit 1
+fi
 echo
-echo "Descriptions set: 10. Topics set: 8 (clone-batch and e-commerce-app are empty"
-echo "repos — deleting them is better than describing them)."
+echo "Note: clone-batch and e-commerce-app are empty repos - deleting them is"
+echo "better than describing them."
