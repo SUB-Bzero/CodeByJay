@@ -76,6 +76,19 @@ npx vercel        # or import the repo at vercel.com/new
 Any static host works too: the build output in `dist/` is plain HTML/CSS/JS.
 For Netlify or Firebase Hosting, point the publish directory at `dist`.
 
+## CV
+
+`cv/build_cv.py` generates a one-page A4 CV into `public/`, so it's served from the site root:
+**`/Jay-Full-Stack-Developer-CV.pdf`**. It's linked from the nav, the hero and the contact section.
+
+```bash
+./.venv-pdf/bin/python cv/build_cv.py    # regenerate after editing the content dicts
+```
+
+The CV content lives in plain Python constants at the top of the script, mirroring
+`src/data/content.ts`. There is **no Education section** — none was supplied. Add one using the
+commented block near the bottom of `build()`.
+
 ## GitHub repo metadata
 
 Descriptions, homepages and topics for all eight public repos are written out in
@@ -99,7 +112,7 @@ banner SVG, README and setup steps.
 
 ## To do before you publish
 
-- [ ] Replace `email` in `src/data/site.ts` with a real address (currently `hello@jaystack.dev`)
+- [x] Real email set: `codebyjay.dev@gmail.com` (in `src/data/site.ts`)
 - [ ] Confirm the domain in `public/robots.txt`
 - [ ] Add real screenshots to each project card if you want visuals
 - [ ] Register the domain

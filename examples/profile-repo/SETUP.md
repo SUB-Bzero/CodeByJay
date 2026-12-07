@@ -43,7 +43,7 @@ holds a `FUNDING.yml`. I told you `.github` was the one in my last message; that
 
 | Placeholder | Where | What to do |
 | :--- | :--- | :--- |
-| `hello@jaystack.dev` | `README.md`, twice | Use your real address. It is a placeholder I invented; if you don't own the domain, both buttons go nowhere. |
+| ~~email~~ | `README.md`, twice | **Done** — `codebyjay.dev@gmail.com` is wired in. |
 | Status badges | near the top | The "Open to work" badge is hard-coded. Delete it if you land something. |
 | `Framer` badge | Toolkit → Frontend | Only keep it if you actually use Framer. I included it by inference from a repo — drop it if not. |
 | Portfolio link | Top of `README.md` | **Done** — already points at `https://codebyjay-sub-j.vercel.app`. Update it if you attach a custom domain. |

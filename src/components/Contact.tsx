@@ -91,6 +91,17 @@ export default function Contact() {
                 </>
               )}
             </button>
+
+            <a
+              href={site.cv}
+              download
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/12 bg-white/3 px-5 py-3.5 font-mono text-[12.5px] text-slate-300 transition-colors duration-300 hover:border-mint-400/40 hover:text-white sm:w-auto"
+            >
+              <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden>
+                <path d="M12 4v10M8 11l4 4 4-4M5 19h14" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              CV (PDF)
+            </a>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[12.5px] text-slate-500">

@@ -107,6 +107,16 @@ export default function Nav() {
 
           <div className="flex items-center gap-2">
             <a
+              href={site.cv}
+              download
+              className="hidden items-center gap-1.5 rounded-full border border-white/12 px-3.5 py-2 text-[12.5px] font-medium text-slate-300 transition-colors duration-300 hover:border-mint-400/40 hover:text-white lg:inline-flex"
+            >
+              <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden>
+                <path d="M12 4v10M8 11l4 4 4-4M5 19h14" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              CV
+            </a>
+            <a
               href={`mailto:${site.email}`}
               className="group relative hidden overflow-hidden rounded-full bg-white px-4.5 py-2 text-[13px] font-semibold text-ink-950 transition-transform duration-300 hover:-translate-y-px sm:inline-flex"
             >

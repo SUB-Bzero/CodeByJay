@@ -5,10 +5,11 @@ export const site = {
   role: 'Full-stack developer & cloud engineer',
   location: 'Pretoria, South Africa',
   timezone: 'SAST · UTC+2',
-  email: 'hello@jaystack.dev',
+  email: 'codebyjay.dev@gmail.com',
   github: 'https://github.com/SUB-Bzero',
   githubHandle: 'SUB-Bzero',
   availability: 'Open to freelance & contract work',
+  cv: '/Jay-Full-Stack-Developer-CV.pdf',
   tagline:
     'I build complete web products — the interface people see, the data behind it, and the pipeline that ships it.',
   intro:

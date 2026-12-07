@@ -7,7 +7,7 @@
 Full-stack developer in **Pretoria, South Africa** — I take platforms from an empty folder to
 something a business runs on every day.
 
-<a href="mailto:hello@jaystack.dev">
+<a href="mailto:codebyjay.dev@gmail.com">
   <img src="https://img.shields.io/badge/Email-05070d?style=for-the-badge&logo=gmail&logoColor=7ff2dc" alt="Email" />
 </a>
 <a href="https://codebyjay-sub-j.vercel.app">
@@ -101,7 +101,7 @@ rules, admin flows and the deploy pipeline that makes changing them safe.**
 Tell me what the business does and where the friction is. I'll come back with a scoped approach,
 a timeline and a straight answer on whether I'm the right fit.
 
-<a href="mailto:hello@jaystack.dev">
+<a href="mailto:codebyjay.dev@gmail.com">
   <img src="https://img.shields.io/badge/Start_a_conversation-4ee3c8?style=for-the-badge&logo=minutemailer&logoColor=05070d" alt="Start a conversation" />
 </a>
 

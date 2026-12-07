@@ -165,6 +165,17 @@ export default function Hero() {
               </svg>
               @{site.githubHandle}
             </a>
+
+            <a
+              href={site.cv}
+              download
+              className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/3 px-5 py-3 text-[14px] font-medium text-slate-200 backdrop-blur-sm transition-colors duration-300 hover:border-mint-400/40 hover:text-white"
+            >
+              <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden>
+                <path d="M12 4v10M8 11l4 4 4-4M5 19h14" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Download CV
+            </a>
           </div>
 
           <dl className="mt-12 grid max-w-md grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/8 bg-white/6">
