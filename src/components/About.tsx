@@ -53,6 +53,8 @@ export default function About() {
               ['Working style', 'Remote-first, async-friendly'],
               ['Best at', 'React + TypeScript + Firebase'],
               ['Also does', 'AWS, Terraform, CI/CD'],
+              ['Languages', 'Portuguese (native), English (fluent)'],
+              ['Education', 'Cloud Computing & DevOps with AI'],
             ].map(([k, v]) => (
               <div key={k} className="rounded-xl border border-white/8 bg-white/2 px-4 py-3">
                 <div className="font-mono text-[9.5px] tracking-[0.16em] text-slate-600 uppercase">

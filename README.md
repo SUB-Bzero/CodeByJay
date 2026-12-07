@@ -86,8 +86,17 @@ For Netlify or Firebase Hosting, point the publish directory at `dist`.
 ```
 
 The CV content lives in plain Python constants at the top of the script, mirroring
-`src/data/content.ts`. There is **no Education section** — none was supplied. Add one using the
-commented block near the bottom of `build()`.
+`src/data/content.ts` — including Education and spoken languages.
+
+### Social preview card
+
+`cv/build_og_image.py` renders `public/og-image.png`, the 1200x630 card used by
+`og:image` and `twitter:image`. It must stay a **PNG**: no social platform renders an
+SVG for `og:image`, so an SVG produces a blank preview on LinkedIn, WhatsApp, X and Slack.
+
+```bash
+./.venv-pdf/bin/python cv/build_og_image.py   # after changing the tagline or palette
+```
 
 ## GitHub repo metadata
 

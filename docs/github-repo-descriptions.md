@@ -101,31 +101,6 @@ and homepage → **Save**. Then click the gear again and add the **Topics**.
 **Homepage:** leave empty
 **Topics:** `ecommerce` `prototype` `archive`
 
-> Note: you also have `e-commerce-app` (hyphenated, empty). Two near-identically named repos is
-> confusing, and the empty one makes the profile look inactive.
-
----
-
-### `clone-batch` — empty scratch repo
-**Description**
-> Empty scratch repository — no code, kept only for history.
-
-**Topics:** `scratch` `archive`
-
-> Truly empty: a README and a zero-byte file called `file1`. **Deleting this is better than
-> describing it.** The description above is only so it isn't blank if you keep it.
-
----
-
-### `e-commerce-app` — empty, superseded
-**Description**
-> Superseded by Ecommerce-App — this copy is empty. See github.com/SUB-Bzero/Ecommerce-App instead.
-
-**Topics:** `ecommerce` `archive`
-
-> This is the hyphenated, empty twin of `Ecommerce-App`. Having both makes the profile look
-> neglected. **Delete this one.**
-
 ---
 
 ### `CodeByJay` — this portfolio
@@ -137,20 +112,18 @@ and homepage → **Save**. Then click the gear again and add the **Topics**.
 
 ---
 
-## Cleanup worth doing while you're in there
+## Done
 
-These five repos have no code and drag down the profile — recruiters read the repo list.
+- `clone-batch` and `e-commerce-app` were empty and have been deleted — the profile shows
+  8 repos with real content instead of 10 with two blanks.
+- Profile bio, location, website and the `SUB-Bzero` profile README are all set.
+- Pinned repos: see the live profile.
+
+## Still worth a look
 
 | Repo | Contents | Suggested action |
 |---|---|---|
-| `clone-batch` | a README and an empty file called `file1` | delete or archive |
-| `e-commerce-app` | only a README | delete — superseded by `Ecommerce-App` |
-| `CodeByJay` | only a README | will be this portfolio once pushed |
 | `Ecommerce-App` | a `Downloads/` folder holding a Leebrown README | flatten it, or archive |
 
-Also worth doing, in order of impact:
-
-1. **Set a profile bio** — you currently have none. One line: *"Full-stack developer · React, TypeScript, Firebase & AWS · Pretoria, ZA"*, plus location and a link to the portfolio.
-2. **Pin your 6 best repos** — GitHub lets you pin exactly 6. Suggested: `shoe-cleaning`, `cloud-deploy-pipeline`, `beauty-salon`, `alekyle`, `terlyBuz`, `Centro-Medico`.
-3. **Add a `.github` repo with a profile README** — the special repo named exactly `SUB-Bzero` renders a custom banner at the top of your profile page.
-4. **Use the same one-line description everywhere** — GitHub, the portfolio, LinkedIn. Consistency is what makes a personal brand stick.
+1. **Use the same one-line description everywhere** — GitHub, the portfolio, LinkedIn.
+   Consistency is what makes a personal brand stick.

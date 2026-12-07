@@ -255,12 +255,19 @@ export const education = [
     qualification: 'Certificate in Cloud Computing & DevOps with AI',
     institution: 'Regenesys Business School',
     period: 'Feb 2026 — Oct 2026',
+    note: 'Cloud architecture, containerisation, infrastructure as code and CI/CD, with applied AI tooling.',
   },
   {
     qualification: 'National Senior Certificate (Grade 12)',
     institution: 'Pretoria Secondary School',
     period: 'Completed 2025',
+    note: 'Mathematics and Physical Sciences.',
   },
+]
+
+export const languages = [
+  { name: 'Portuguese', level: 'Native', fluency: 100 },
+  { name: 'English', level: 'Fluent', fluency: 92 },
 ]
 
 export const stack = [
