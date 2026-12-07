@@ -250,6 +250,19 @@ export const timeline = [
   },
 ]
 
+export const education = [
+  {
+    qualification: 'Certificate in Cloud Computing',
+    institution: 'Regenesys Business School',
+    period: 'Feb 2026 — Oct 2026',
+  },
+  {
+    qualification: 'National Senior Certificate (Grade 12)',
+    institution: 'Pretoria Secondary School',
+    period: 'Completed 2025',
+  },
+]
+
 export const stack = [
   'TypeScript',
   'React 19',
