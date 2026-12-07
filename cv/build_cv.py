@@ -90,7 +90,7 @@ PROJECTS = [
 
 EDUCATION = [
     (
-        "Certificate in Cloud Computing",
+        "Certificate in Cloud Computing & DevOps with AI",
         "Regenesys Business School",
         "Feb 2026 — Oct 2026",
     ),

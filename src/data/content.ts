@@ -252,7 +252,7 @@ export const timeline = [
 
 export const education = [
   {
-    qualification: 'Certificate in Cloud Computing',
+    qualification: 'Certificate in Cloud Computing & DevOps with AI',
     institution: 'Regenesys Business School',
     period: 'Feb 2026 — Oct 2026',
   },
