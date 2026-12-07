@@ -88,6 +88,10 @@ For Netlify or Firebase Hosting, point the publish directory at `dist`.
 The CV content lives in plain Python constants at the top of the script, mirroring
 `src/data/content.ts` — including Education and spoken languages.
 
+The masthead prints **"Available on request"** where the phone number would go. The PDF is
+publicly served from the site, so the number is kept for people who ask rather than exposed to
+scrapers. To change it, edit the `PHONE` constant at the top of the script.
+
 ### Social preview card
 
 `cv/build_og_image.py` renders `public/og-image.png`, the 1200x630 card used by
@@ -122,7 +126,9 @@ banner SVG, README and setup steps.
 ## To do before you publish
 
 - [x] Real email set: `codebyjay.dev@gmail.com` (in `src/data/site.ts`)
-- [x] WhatsApp set: `+27 69 548 4802` — used in the nav, contact and footer CTAs and on the CV
+- [x] WhatsApp set: `+27 69 548 4802` — used in the nav, contact and footer CTAs
+- [x] CV deliberately prints **"Available on request"** instead of the phone number: the PDF is
+      public on the site, so the number is kept for people who ask rather than exposed to scrapers
 - [ ] Confirm the domain in `public/robots.txt`
 - [ ] Add real screenshots to each project card if you want visuals
 - [ ] Register the domain

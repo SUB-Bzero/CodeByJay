@@ -24,8 +24,9 @@ HEADLINE = "Full-Stack Developer & Cloud Engineer"
 EMAIL = "codebyjay.dev@gmail.com"
 GITHUB = "github.com/SUB-Bzero"
 SITE = "codebyjay.vercel.app"
-WHATSAPP = "+27 69 548 4802"
-WHATSAPP_URL = "https://wa.me/27695484802"
+# Phone is deliberately not printed: the CV is public, so the number is
+# listed as available on request rather than exposed to scrapers.
+PHONE = "Available on request"
 LOCATION = "Pretoria, ZA"
 
 PROFILE = (
@@ -189,13 +190,12 @@ def build():
     pdf.ln(2.0)
     pdf.set_font("Inter", "", 8.6)
     y = pdf.get_y()
-    gap = 3.6
+    gap = 3.2
     dot_w = 2.4
     avail = pdf.w - pdf.l_margin - pdf.r_margin
 
-    links = [(EMAIL, f"mailto:{EMAIL}"), (WHATSAPP, WHATSAPP_URL),
-             (GITHUB, f"https://{GITHUB}"), (SITE, f"https://{SITE}"),
-             (LOCATION, None)]
+    links = [(EMAIL, f"mailto:{EMAIL}"), (GITHUB, f"https://{GITHUB}"),
+             (SITE, f"https://{SITE}"), (LOCATION, None), (PHONE, None)]
 
     lines, cur, cur_w = [], [], 0.0
     for txt, url in links:
