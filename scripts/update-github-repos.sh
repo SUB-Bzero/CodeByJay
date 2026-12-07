@@ -108,6 +108,8 @@ cloud-deploy-pipeline|Containerised Flask + PostgreSQL app shipped to AWS as cod
 terlyBuz|Zero-dependency storefront for a natural supplements catalogue in Angola — vanilla JS, localStorage cart and WhatsApp checkout. No build step.|https://github.com/SUB-Bzero/terlyBuz#readme|javascript,vanilla-js,ecommerce,whatsapp,static-site,storefront
 Centro-Medico|Clinic management architecture — role-based Firestore security rules, composite index strategy and a React + TypeScript frontend.|https://github.com/SUB-Bzero/Centro-Medico#readme|react,typescript,firebase,firestore,security-rules,healthcare,architecture
 Ecommerce-App|Early Leebrown shoe-store e-commerce prototype — the precursor to the production laundry platform.|https://github.com/SUB-Bzero/Ecommerce-App#readme|ecommerce,prototype,archive
+clone-batch|Empty scratch repository — no code, kept only for history.|https://github.com/SUB-Bzero|scratch,archive
+e-commerce-app|Superseded by Ecommerce-App — this copy is empty. See github.com/SUB-Bzero/Ecommerce-App instead.|https://github.com/SUB-Bzero/Ecommerce-App|ecommerce,archive
 CodeByJay|My developer portfolio — dark neon single-page site built with React 19, TypeScript, Vite and Tailwind CSS v4.|https://github.com/SUB-Bzero/CodeByJay#readme|portfolio,react,typescript,tailwindcss,vite,personal-website,frontend
 EOF
 }
@@ -120,3 +122,6 @@ done
 
 echo
 echo "Done. Check https://github.com/SUB-Bzero?tab=repositories"
+echo
+echo "Descriptions set: 10. Topics set: 8 (clone-batch and e-commerce-app are empty"
+echo "repos — deleting them is better than describing them)."
