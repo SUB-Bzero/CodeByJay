@@ -87,6 +87,14 @@ GH_TOKEN=ghp_yourtoken bash scripts/update-github-repos.sh
 
 Needs a **classic** PAT with the `repo` scope — GitHub App tokens cannot write repo metadata.
 
+## GitHub profile README
+
+A ready-to-publish profile README lives in **[`examples/profile-repo/`](examples/profile-repo/)** —
+banner SVG, README and setup steps.
+
+> Note: the special repo must be named **`SUB-Bzero`** (matching the username), not `.github`.
+> Setup steps are in [`examples/profile-repo/SETUP.md`](examples/profile-repo/SETUP.md).
+
 ## To do before you publish
 
 - [ ] Replace `email` in `src/data/site.ts` with a real address (currently `hello@jaystack.dev`)
