@@ -10,6 +10,9 @@ something a business runs on every day.
 <a href="mailto:hello@jaystack.dev">
   <img src="https://img.shields.io/badge/Email-05070d?style=for-the-badge&logo=gmail&logoColor=7ff2dc" alt="Email" />
 </a>
+<a href="https://codebyjay-sub-j.vercel.app">
+  <img src="https://img.shields.io/badge/Portfolio-4ee3c8?style=for-the-badge&logo=vercel&logoColor=05070d" alt="Portfolio" />
+</a>
 <a href="https://github.com/SUB-Bzero?tab=repositories">
   <img src="https://img.shields.io/badge/Repositories-05070d?style=for-the-badge&logo=github&logoColor=7ff2dc" alt="Repositories" />
 </a>

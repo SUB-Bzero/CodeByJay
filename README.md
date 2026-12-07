@@ -2,6 +2,8 @@
 
 Personal portfolio for **Jay** (`CodeByJay`) — full-stack developer & cloud engineer, Pretoria, ZA.
 
+**Live:** <https://codebyjay-sub-j.vercel.app>
+
 Dark, neon-accented, single-page site built with **React 19 + TypeScript + Vite + Tailwind CSS v4**.
 No UI library, no animation dependency, no icon package — everything is hand-built and the whole
 bundle is ~84 kB gzipped.
