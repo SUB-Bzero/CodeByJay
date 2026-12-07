@@ -106,6 +106,28 @@ and homepage → **Save**. Then click the gear again and add the **Topics**.
 
 ---
 
+### `clone-batch` — empty scratch repo
+**Description**
+> Empty scratch repository — no code, kept only for history.
+
+**Topics:** `scratch` `archive`
+
+> Truly empty: a README and a zero-byte file called `file1`. **Deleting this is better than
+> describing it.** The description above is only so it isn't blank if you keep it.
+
+---
+
+### `e-commerce-app` — empty, superseded
+**Description**
+> Superseded by Ecommerce-App — this copy is empty. See github.com/SUB-Bzero/Ecommerce-App instead.
+
+**Topics:** `ecommerce` `archive`
+
+> This is the hyphenated, empty twin of `Ecommerce-App`. Having both makes the profile look
+> neglected. **Delete this one.**
+
+---
+
 ### `CodeByJay` — this portfolio
 **Description**
 > My developer portfolio — dark neon single-page site built with React 19, TypeScript, Vite and Tailwind CSS v4.

@@ -55,14 +55,29 @@ call() { # method path json-payload
   fi
 }
 
-json_escape() { printf '%s' "$1" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))'; }
+# Pure-bash JSON string escaping. No Python, no Node, no jq needed — this runs
+# on Git Bash for Windows, macOS bash 3.2 and Linux alike.
+json_escape() {
+  local s="$1"
+  s=${s//\\/\\\\}      # \ -> \\
+  s=${s//\"/\\\"}         # " -> \"
+  s=${s//$'\t'/\\t}       # tab
+  s=${s//$'\n'/\\n}       # newline
+  s=${s//$'\r'/\\r}       # carriage return
+  printf '"%s"' "$s"
+}
 
 # Pull the human-readable "message" field out of an API error body.
-err_msg() { printf '%s' "$1" | sed '$d' | python3 -c '
-import json,sys
-raw=sys.stdin.read().strip()
-try: print(json.loads(raw).get("message","?"))
-except Exception: print(raw[:160] or "?")' 2>/dev/null; }
+err_msg() {
+  local body
+  body=$(printf '%s' "$1" | sed '$d')
+  case "$body" in
+    *'"message"'*)
+      printf '%s' "$body" | sed -n 's/.*"message" *: *"\([^"]*\)".*/\1/p' | head -1
+      ;;
+    *) printf '%s' "$body" | tr -d '\n' | cut -c1-160 ;;
+  esac
+}
 
 apply_repo() {
   local name="$1" desc="$2" homepage="$3" topics="$4"
@@ -82,10 +97,15 @@ apply_repo() {
   fi
 
   if [ -n "$topics" ]; then
-    local tjson
-    tjson=$(printf '%s' "$topics" | python3 -c '
-import json,sys
-print(json.dumps({"names":[t.strip() for t in sys.stdin.read().split(",") if t.strip()]}))')
+    local tjson="" t
+    local IFS=,
+    for t in $topics; do
+      t="${t// /}"
+      [ -z "$t" ] && continue
+      tjson="${tjson:+$tjson,}$(json_escape "$t")"
+    done
+    unset IFS
+    tjson="{\"names\":[$tjson]}"
     out=$(call PUT "/repos/$OWNER/$name/topics" "$tjson")
     code=$(printf '%s' "$out" | tail -1)
     if [ "$code" = "200" ]; then
@@ -108,6 +128,8 @@ cloud-deploy-pipeline|Containerised Flask + PostgreSQL app shipped to AWS as cod
 terlyBuz|Zero-dependency storefront for a natural supplements catalogue in Angola — vanilla JS, localStorage cart and WhatsApp checkout. No build step.|https://github.com/SUB-Bzero/terlyBuz#readme|javascript,vanilla-js,ecommerce,whatsapp,static-site,storefront
 Centro-Medico|Clinic management architecture — role-based Firestore security rules, composite index strategy and a React + TypeScript frontend.|https://github.com/SUB-Bzero/Centro-Medico#readme|react,typescript,firebase,firestore,security-rules,healthcare,architecture
 Ecommerce-App|Early Leebrown shoe-store e-commerce prototype — the precursor to the production laundry platform.|https://github.com/SUB-Bzero/Ecommerce-App#readme|ecommerce,prototype,archive
+clone-batch|Empty scratch repository — no code, kept only for history.|https://github.com/SUB-Bzero|scratch,archive
+e-commerce-app|Superseded by Ecommerce-App — this copy is empty. See github.com/SUB-Bzero/Ecommerce-App instead.|https://github.com/SUB-Bzero/Ecommerce-App|ecommerce,archive
 CodeByJay|My developer portfolio — dark neon single-page site built with React 19, TypeScript, Vite and Tailwind CSS v4.|https://github.com/SUB-Bzero/CodeByJay#readme|portfolio,react,typescript,tailwindcss,vite,personal-website,frontend
 EOF
 }
@@ -120,3 +142,6 @@ done
 
 echo
 echo "Done. Check https://github.com/SUB-Bzero?tab=repositories"
+echo
+echo "Descriptions set: 10. Topics set: 8 (clone-batch and e-commerce-app are empty"
+echo "repos — deleting them is better than describing them)."

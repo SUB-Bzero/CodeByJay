@@ -7,8 +7,7 @@ Generate Jay's CV as a print-ready A4 PDF.
 Output: public/Jay-Full-Stack-Developer-CV.pdf (served at /Jay-Full-Stack-Developer-CV.pdf)
 
 Content mirrors src/data/*.ts so the CV and the site stay in sync.
-NOTE: there is deliberately no Education section — no qualification details were
-supplied. Add one below (see the EDUCATION block) before sending this anywhere.
+Education is in the EDUCATION list near the top — edit it there, not inline.
 """
 
 from fpdf import FPDF
@@ -89,6 +88,19 @@ PROJECTS = [
     ),
 ]
 
+EDUCATION = [
+    (
+        "Certificate in Cloud Computing & DevOps with AI",
+        "Regenesys Business School",
+        "Feb 2026 — Oct 2026",
+    ),
+    (
+        "National Senior Certificate (Grade 12)",
+        "Pretoria Secondary School",
+        "Completed 2025",
+    ),
+]
+
 EXPERIENCE = [
     (
         "Freelance Full-Stack Developer",
@@ -126,7 +138,7 @@ class CV(FPDF):
     def w_avail(self):
         return self.w - self.l_margin - self.r_margin
 
-    def body(self, text, size=9, h=4.35, color=BODY, style="", family="Inter", after=0):
+    def body(self, text, size=9, h=4.2, color=BODY, style="", family="Inter", after=0):
         self.set_font(family, style, size)
         self.set_text_color(*color)
         self.multi_cell(self.w_avail, h, text,
@@ -135,7 +147,7 @@ class CV(FPDF):
             self.ln(after)
 
     def section(self, label, after=2.6):
-        self.ln(after + 1.2)
+        self.ln(after + 0.2)
         self.set_font("Inter", "B", 8.2)
         self.set_text_color(*ACCENT)
         self.cell(self.w_avail, 4.2, label.upper(), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
@@ -143,7 +155,7 @@ class CV(FPDF):
         self.set_draw_color(*RULE)
         self.set_line_width(0.25)
         self.line(self.l_margin, y, self.w - self.r_margin, y)
-        self.set_y(y + 2.4)
+        self.set_y(y + 1.9)
 
     def link_row(self, label, url, size=8.2):
         """Left label, right-aligned clickable URL on the same baseline."""
@@ -162,16 +174,16 @@ def build():
     pdf.add_page()
 
     # ---- masthead -------------------------------------------------------
-    pdf.set_font("Inter", "B", 25)
+    pdf.set_font("Inter", "B", 23)
     pdf.set_text_color(*INK)
-    pdf.cell(0, 11, NAME, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.cell(0, 10, NAME, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
-    pdf.set_font("InterSB", "", 11.2)
+    pdf.set_font("InterSB", "", 10.6)
     pdf.set_text_color(*ACCENT)
-    pdf.cell(0, 5.6, HEADLINE, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.cell(0, 5.2, HEADLINE, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     # contact strip — measured first, wrapped across lines, and never truncated
-    pdf.ln(2.4)
+    pdf.ln(2.0)
     pdf.set_font("Inter", "", 8.6)
     y = pdf.get_y()
     gap = 3.6
@@ -236,7 +248,7 @@ def build():
             pdf.set_draw_color(*RULE)
             pdf.set_line_width(0.2)
             pdf.line(pdf.l_margin, y, pdf.w - pdf.r_margin, y)
-            pdf.set_y(y + 3.4)
+            pdf.set_y(y + 2.6)
         pdf.set_font("InterSB", "", 9.6)
         pdf.set_text_color(*INK)
         pdf.cell(pdf.w_avail * 0.62, 4.6, title, new_x=XPos.LEFT, new_y=YPos.TOP)
@@ -250,16 +262,15 @@ def build():
         pdf.set_font("Inter", "", 8.1)
         pdf.set_text_color(*MUTED)
         pdf.cell(0, 4.1, stack, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
-        pdf.ln(0.7)
+        pdf.ln(0.5)
 
         for b in bullets:
-            pdf.set_font("Inter", "", 8.7)
+            pdf.set_font("Inter", "", 8.55)
             pdf.set_text_color(*BODY)
-            y0 = pdf.get_y()
             pdf.set_x(pdf.l_margin + 2.2)
-            pdf.cell(3.4, 4.1, "–", new_x=XPos.LEFT, new_y=YPos.TOP)
+            pdf.cell(3.4, 3.95, "–", new_x=XPos.LEFT, new_y=YPos.TOP)
             pdf.set_x(pdf.l_margin + 5.6)
-            pdf.multi_cell(pdf.w_avail - 5.6, 4.1, b,
+            pdf.multi_cell(pdf.w_avail - 5.6, 3.95, b,
                            new_x=XPos.LMARGIN, new_y=YPos.NEXT, align="L")
 
     # ---- experience -----------------------------------------------------
@@ -279,24 +290,32 @@ def build():
         pdf.cell(0, 4.1, place, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
         for b in bullets:
-            pdf.set_font("Inter", "", 8.7)
+            pdf.set_font("Inter", "", 8.55)
             pdf.set_text_color(*BODY)
             pdf.set_x(pdf.l_margin + 2.2)
-            pdf.cell(3.4, 4.1, "–", new_x=XPos.LEFT, new_y=YPos.TOP)
+            pdf.cell(3.4, 3.95, "–", new_x=XPos.LEFT, new_y=YPos.TOP)
             pdf.set_x(pdf.l_margin + 5.6)
-            pdf.multi_cell(pdf.w_avail - 5.6, 4.1, b,
+            pdf.multi_cell(pdf.w_avail - 5.6, 3.95, b,
                            new_x=XPos.LMARGIN, new_y=YPos.NEXT, align="L")
 
-    # ---- education (add your own) --------------------------------------
-    # Uncomment and fill in, then rebuild:
-    #
-    # pdf.section("Education")
-    # pdf.set_font("InterSB", "", 9.6)
-    # pdf.set_text_color(*INK)
-    # pdf.cell(0, 4.6, "BSc Computer Science — University of Pretoria", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
-    # pdf.set_font("Inter", "", 8.4)
-    # pdf.set_text_color(*MUTED)
-    # pdf.cell(0, 4.1, "2022 — 2025", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    # ---- education ------------------------------------------------------
+    pdf.section("Education")
+    for i, (qualification, institution, period) in enumerate(EDUCATION):
+        if i:
+            pdf.ln(1.0)
+        pdf.set_font("InterSB", "", 9.6)
+        pdf.set_text_color(*INK)
+        pdf.cell(pdf.w_avail * 0.66, 4.6, qualification, new_x=XPos.LEFT, new_y=YPos.TOP)
+
+        pdf.set_font("Inter", "", 8.2)
+        pdf.set_text_color(*MUTED)
+        wl = pdf.get_string_width(period) + 1
+        pdf.set_x(pdf.w - pdf.r_margin - wl)
+        pdf.cell(wl, 4.6, period, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+        pdf.set_font("Inter", "", 8.4)
+        pdf.set_text_color(*MUTED)
+        pdf.cell(0, 4.1, institution, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     pdf.output(OUT)
     print(f"wrote {OUT} ({os.path.getsize(OUT) / 1024:.1f} kB), {pdf.pages_count} page(s)")
