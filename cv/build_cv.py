@@ -24,7 +24,9 @@ HEADLINE = "Full-Stack Developer & Cloud Engineer"
 EMAIL = "codebyjay.dev@gmail.com"
 GITHUB = "github.com/SUB-Bzero"
 SITE = "codebyjay.vercel.app"
-LOCATION = "Pretoria, South Africa"
+WHATSAPP = "+27 69 548 4802"
+WHATSAPP_URL = "https://wa.me/27695484802"
+LOCATION = "Pretoria, ZA"
 
 PROFILE = (
     "Full-stack developer building production web platforms for service businesses — "
@@ -191,8 +193,9 @@ def build():
     dot_w = 2.4
     avail = pdf.w - pdf.l_margin - pdf.r_margin
 
-    links = [(EMAIL, f"mailto:{EMAIL}"), (GITHUB, f"https://{GITHUB}"),
-             (SITE, f"https://{SITE}"), (LOCATION, None)]
+    links = [(EMAIL, f"mailto:{EMAIL}"), (WHATSAPP, WHATSAPP_URL),
+             (GITHUB, f"https://{GITHUB}"), (SITE, f"https://{SITE}"),
+             (LOCATION, None)]
 
     lines, cur, cur_w = [], [], 0.0
     for txt, url in links:

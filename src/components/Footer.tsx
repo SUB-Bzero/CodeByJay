@@ -59,6 +59,16 @@ export default function Footer() {
                 </li>
                 <li>
                   <a
+                    href={`https://wa.me/${site.whatsapp}`}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="text-[13px] text-slate-400 transition-colors hover:text-white"
+                  >
+                    WhatsApp
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={`mailto:${site.email}`}
                     className="text-[13px] text-slate-400 transition-colors hover:text-white"
                   >

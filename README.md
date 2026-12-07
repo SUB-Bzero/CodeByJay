@@ -30,13 +30,13 @@ npm run preview  # serve the production build
 | About | Story + timeline |
 | Process | Four-step engagement model |
 | Stack | Grouped toolkit |
-| Contact | Mailto with pre-filled brief, copy-email button |
+| Contact | WhatsApp (pre-filled brief) as the primary CTA, plus email and CV download |
 
 ## Editing content
 
 **You should only ever need to touch two files:**
 
-- **`src/data/site.ts`** — brand name, role, email, location, GitHub, availability line, nav links.
+- **`src/data/site.ts`** — brand name, role, email, WhatsApp number, location, GitHub, availability line, nav links.
 - **`src/data/content.ts`** — projects, capabilities, stats, timeline, stack list.
 
 Anything you change there flows through the whole page. The project cards are fully data-driven;
@@ -122,6 +122,7 @@ banner SVG, README and setup steps.
 ## To do before you publish
 
 - [x] Real email set: `codebyjay.dev@gmail.com` (in `src/data/site.ts`)
+- [x] WhatsApp set: `+27 69 548 4802` — used in the nav, contact and footer CTAs and on the CV
 - [ ] Confirm the domain in `public/robots.txt`
 - [ ] Add real screenshots to each project card if you want visuals
 - [ ] Register the domain
