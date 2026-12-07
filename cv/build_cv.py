@@ -24,7 +24,7 @@ NAME = "Jay"
 HEADLINE = "Full-Stack Developer & Cloud Engineer"
 EMAIL = "codebyjay.dev@gmail.com"
 GITHUB = "github.com/SUB-Bzero"
-SITE = "codebyjay-sub-j.vercel.app"
+SITE = "codebyjay.vercel.app"
 LOCATION = "Pretoria, South Africa"
 
 PROFILE = (
