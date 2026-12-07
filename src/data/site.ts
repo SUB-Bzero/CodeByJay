@@ -6,6 +6,9 @@ export const site = {
   location: 'Pretoria, South Africa',
   timezone: 'SAST · UTC+2',
   email: 'codebyjay.dev@gmail.com',
+  // E.164, digits only — wa.me requires no '+' and no spaces.
+  whatsapp: '27695484802',
+  whatsappDisplay: '+27 69 548 4802',
   github: 'https://github.com/SUB-Bzero',
   githubHandle: 'SUB-Bzero',
   availability: 'Open to freelance & contract work',
