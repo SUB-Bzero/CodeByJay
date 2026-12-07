@@ -74,6 +74,19 @@ npx vercel        # or import the repo at vercel.com/new
 Any static host works too: the build output in `dist/` is plain HTML/CSS/JS.
 For Netlify or Firebase Hosting, point the publish directory at `dist`.
 
+## GitHub repo metadata
+
+Descriptions, homepages and topics for all eight public repos are written out in
+**[`docs/github-repo-descriptions.md`](docs/github-repo-descriptions.md)**, ready to copy-paste.
+
+To apply them all at once:
+
+```bash
+GH_TOKEN=ghp_yourtoken bash scripts/update-github-repos.sh
+```
+
+Needs a **classic** PAT with the `repo` scope — GitHub App tokens cannot write repo metadata.
+
 ## To do before you publish
 
 - [ ] Replace `email` in `src/data/site.ts` with a real address (currently `hello@jaystack.dev`)
