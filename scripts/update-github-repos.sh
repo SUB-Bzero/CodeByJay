@@ -55,14 +55,29 @@ call() { # method path json-payload
   fi
 }
 
-json_escape() { printf '%s' "$1" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))'; }
+# Pure-bash JSON string escaping. No Python, no Node, no jq needed — this runs
+# on Git Bash for Windows, macOS bash 3.2 and Linux alike.
+json_escape() {
+  local s="$1"
+  s=${s//\\/\\\\}      # \ -> \\
+  s=${s//\"/\\\"}         # " -> \"
+  s=${s//$'\t'/\\t}       # tab
+  s=${s//$'\n'/\\n}       # newline
+  s=${s//$'\r'/\\r}       # carriage return
+  printf '"%s"' "$s"
+}
 
 # Pull the human-readable "message" field out of an API error body.
-err_msg() { printf '%s' "$1" | sed '$d' | python3 -c '
-import json,sys
-raw=sys.stdin.read().strip()
-try: print(json.loads(raw).get("message","?"))
-except Exception: print(raw[:160] or "?")' 2>/dev/null; }
+err_msg() {
+  local body
+  body=$(printf '%s' "$1" | sed '$d')
+  case "$body" in
+    *'"message"'*)
+      printf '%s' "$body" | sed -n 's/.*"message" *: *"\([^"]*\)".*/\1/p' | head -1
+      ;;
+    *) printf '%s' "$body" | tr -d '\n' | cut -c1-160 ;;
+  esac
+}
 
 apply_repo() {
   local name="$1" desc="$2" homepage="$3" topics="$4"
@@ -82,10 +97,15 @@ apply_repo() {
   fi
 
   if [ -n "$topics" ]; then
-    local tjson
-    tjson=$(printf '%s' "$topics" | python3 -c '
-import json,sys
-print(json.dumps({"names":[t.strip() for t in sys.stdin.read().split(",") if t.strip()]}))')
+    local tjson="" t
+    local IFS=,
+    for t in $topics; do
+      t="${t// /}"
+      [ -z "$t" ] && continue
+      tjson="${tjson:+$tjson,}$(json_escape "$t")"
+    done
+    unset IFS
+    tjson="{\"names\":[$tjson]}"
     out=$(call PUT "/repos/$OWNER/$name/topics" "$tjson")
     code=$(printf '%s' "$out" | tail -1)
     if [ "$code" = "200" ]; then
