@@ -13,6 +13,7 @@ export const site = {
   githubHandle: 'SUB-Bzero',
   availability: 'Open to freelance & contract work',
   cv: '/Jay-Full-Stack-Developer-CV.pdf',
+  cvPt: '/Curriculo-Jay-Full-Stack-PT.pdf',
   tagline:
     'I build complete web products — the interface people see, the data behind it, and the pipeline that ships it.',
   intro:

@@ -78,8 +78,38 @@ For Netlify or Firebase Hosting, point the publish directory at `dist`.
 
 ## CV
 
-`cv/build_cv.py` generates a one-page A4 CV into `public/`, so it's served from the site root:
-**`/Jay-Full-Stack-Developer-CV.pdf`**. It's linked from the nav, the hero and the contact section.
+`cv/build_cv.py` generates **four** one-page A4 PDFs into `public/`:
+
+| File | Language | Photo |
+|---|---|---|
+| `/Jay-Full-Stack-Developer-CV.pdf` | English | yes |
+| `/Jay-Full-Stack-Developer-CV-ATS.pdf` | English | no |
+| `/Curriculo-Jay-Full-Stack-PT.pdf` | Portuguese | yes |
+| `/Curriculo-Jay-Full-Stack-PT-ATS.pdf` | Portuguese | no |
+
+The photo versions are for emailing to people; the `-ATS` versions contain **zero images**, so
+applicant tracking systems read the masthead cleanly. Same content otherwise.
+
+Portuguese is the European/African variant (`ficheiro`, `equipa`, `base de dados`,
+`implementação`), matching the Angolan clients. Proper nouns stay untranslated — React,
+Terraform, and the school name.
+
+```bash
+./.venv-pdf/bin/python cv/build_cv.py all   # build all four
+./.venv-pdf/bin/python cv/build_cv.py       # English with photo only
+```
+
+Each variant has a fix in `DENSITY_FIT` that scales type and leading to the largest value that
+still fits one page — measured, not guessed:
+
+| Variant | Scale |
+|---|---|
+| en / photo | 0.95 |
+| en / ATS | 1.00 |
+| pt / photo | 0.92 |
+| pt / ATS | 0.96 |
+
+The photo is `cv/assets/photo.jpg`, cropped 3:4 at 600x800 (51 kB).
 
 ```bash
 ./.venv-pdf/bin/python cv/build_cv.py    # regenerate after editing the content dicts
